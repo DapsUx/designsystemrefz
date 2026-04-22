@@ -1,0 +1,1686 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Refuturiza Design System v.2</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    /* Primary */
+    --green-100: #3EAE64;
+    --green-80: #42C983;
+    --green-60: #71D6A2;
+    --green-40: #A0E4C1;
+    --green-20: #CFF1E0;
+    --green-10: #E7F8EF;
+    --green-light: #63D9A7;
+
+    /* Dark Green */
+    --dark-green-100: #024632;
+    --dark-green-80: #346B5B;
+    --dark-green-60: #679084;
+    --dark-green-40: #99B5AD;
+    --dark-green-20: #CCDAD6;
+    --dark-green-10: #E5ECEA;
+
+    /* Orange */
+    --orange-100: #FE930D;
+    --orange-80: #FEA83D;
+    --orange-60: #FEBE6D;
+    --orange-40: #FED39E;
+    --orange-20: #FEE9CE;
+    --orange-10: #FEF4E6;
+
+    /* Brown */
+    --brown-100: #6F5F4F;
+    --brown-80: #8B7F72;
+    --brown-60: #A89F95;
+    --brown-40: #C5BFB8;
+    --brown-20: #E2DFDB;
+    --brown-10: #F0EFED;
+
+    /* Gray */
+    --gray-100: #322F2E;
+    --gray-80: #5B5857;
+    --gray-60: #848281;
+    --gray-40: #ADABAB;
+    --gray-20: #D6D5D5;
+    --gray-10: #EAEAEA;
+
+    /* Semantic */
+    --error-100: #DF1C41;
+    --error-80: #E23354;
+    --error-60: #E54967;
+    --error-40: #E9607A;
+    --error-20: #EC778D;
+    --warning: #F17B2C;
+    --success: #3EAE64;
+
+    /* Orange accent */
+    --coral: #FF4C39;
+    --orange-accent: #FF6514;
+
+    /* UI */
+    --surface: #F5F5F5;
+    --border: #E2E4E9;
+    --text-primary: #1D1B20;
+    --text-secondary: #73697A;
+    --white: #FFFFFF;
+    --black: #000000;
+
+    /* Shadows */
+    --shadow-1: 0px 1px 2px rgba(0,0,0,0.08);
+    --shadow-2: 0px 2px 8px rgba(0,0,0,0.10);
+    --shadow-3: 0px 4px 16px rgba(0,0,0,0.10);
+    --shadow-4: 0px 8px 24px rgba(0,0,0,0.12);
+    --shadow-5: 0px 16px 40px rgba(0,0,0,0.14);
+
+    /* Border radius */
+    --radius-xs: 4px;
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --radius-2xl: 24px;
+    --radius-full: 9999px;
+
+    /* Spacing */
+    --sp-1: 4px;
+    --sp-2: 8px;
+    --sp-3: 12px;
+    --sp-4: 16px;
+    --sp-5: 20px;
+    --sp-6: 24px;
+    --sp-8: 32px;
+    --sp-10: 40px;
+    --sp-12: 48px;
+    --sp-16: 64px;
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: #FAFAFA;
+    color: var(--text-primary);
+    line-height: 1.5;
+  }
+
+  /* ── NAV ── */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 0;
+    padding: 0 40px; height: 60px;
+  }
+  .nav-logo {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700; font-size: 18px;
+    color: var(--green-100); margin-right: 40px;
+    white-space: nowrap;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .nav-logo .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green-100); }
+  .nav-links { display: flex; gap: 4px; overflow-x: auto; }
+  .nav-link {
+    padding: 6px 14px; border-radius: var(--radius-md);
+    font-size: 13px; font-weight: 500; color: var(--gray-80);
+    text-decoration: none; white-space: nowrap;
+    transition: background 0.15s, color 0.15s;
+  }
+  .nav-link:hover { background: var(--green-10); color: var(--green-100); }
+  .nav-link.active { background: var(--green-10); color: var(--green-100); }
+  .nav-badge {
+    margin-left: auto; padding: 4px 12px; border-radius: var(--radius-full);
+    background: var(--green-10); color: var(--green-100);
+    font-size: 11px; font-weight: 600; letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  /* ── LAYOUT ── */
+  .main { padding-top: 60px; }
+  .section {
+    padding: 80px 60px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section:last-child { border-bottom: none; }
+  .section-header { margin-bottom: 48px; }
+  .section-tag {
+    display: inline-block;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.08em;
+    color: var(--green-100); text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .section-title {
+    font-size: 32px; font-weight: 700; color: var(--text-primary);
+    letter-spacing: -0.02em; line-height: 1.2;
+    margin-bottom: 10px;
+  }
+  .section-desc {
+    font-size: 15px; color: var(--gray-60); font-weight: 400;
+    max-width: 520px; line-height: 1.6;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, var(--dark-green-100) 0%, #035040 60%, #024632 100%);
+    padding: 100px 60px 80px;
+    color: white; position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(circle at 70% 50%, rgba(62,174,100,0.25) 0%, transparent 60%);
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 700px; }
+  .hero-eyebrow {
+    font-size: 12px; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--green-60);
+    margin-bottom: 20px;
+  }
+  .hero-title {
+    font-size: 56px; font-weight: 700; letter-spacing: -0.03em;
+    line-height: 1.05; margin-bottom: 20px;
+  }
+  .hero-title span { color: var(--green-60); }
+  .hero-subtitle { font-size: 17px; font-weight: 400; opacity: 0.7; line-height: 1.6; margin-bottom: 40px; }
+  .hero-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .hero-chip {
+    padding: 6px 14px; border-radius: var(--radius-full);
+    border: 1px solid rgba(255,255,255,0.2);
+    font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.85);
+    background: rgba(255,255,255,0.08);
+  }
+  .hero-stats {
+    position: absolute; right: 60px; bottom: 60px;
+    display: flex; gap: 40px; z-index: 1;
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat-num { font-size: 36px; font-weight: 700; color: var(--green-60); line-height: 1; }
+  .hero-stat-label { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 4px; }
+
+  /* ── COLORS ── */
+  .color-group { margin-bottom: 48px; }
+  .color-group-title {
+    font-size: 13px; font-weight: 600; color: var(--gray-60);
+    letter-spacing: 0.05em; text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .color-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .color-swatch {
+    display: flex; flex-direction: column;
+    width: 80px;
+  }
+  .color-chip {
+    width: 80px; height: 64px; border-radius: var(--radius-md);
+    border: 1px solid rgba(0,0,0,0.06);
+    transition: transform 0.15s;
+    cursor: default;
+  }
+  .color-chip:hover { transform: scale(1.05); }
+  .color-name { font-size: 10px; font-weight: 600; color: var(--gray-80); margin-top: 6px; text-align: center; }
+  .color-hex { font-size: 9px; font-family: 'Roboto Mono', monospace; color: var(--gray-60); text-align: center; }
+
+  /* ── TYPOGRAPHY ── */
+  .type-row {
+    display: flex; align-items: baseline; gap: 24px;
+    padding: 20px 0; border-bottom: 1px solid var(--border);
+  }
+  .type-row:last-child { border-bottom: none; }
+  .type-meta { width: 180px; flex-shrink: 0; }
+  .type-meta-name { font-size: 12px; font-weight: 600; color: var(--gray-60); }
+  .type-meta-detail { font-size: 10px; color: var(--gray-40); margin-top: 2px; font-family: 'Roboto', sans-serif; }
+  .type-sample { flex: 1; color: var(--text-primary); }
+
+  /* ── SPACING ── */
+  .spacing-grid { display: flex; flex-wrap: wrap; gap: 24px; }
+  .spacing-item { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+  .spacing-bar { background: var(--green-20); border-radius: 3px; height: 24px; }
+  .spacing-label { font-size: 11px; font-weight: 600; color: var(--gray-60); }
+  .spacing-value { font-size: 10px; color: var(--gray-40); font-family: monospace; }
+
+  /* ── ELEVATION ── */
+  .elevation-grid { display: flex; gap: 24px; flex-wrap: wrap; }
+  .elevation-card {
+    background: white; border-radius: var(--radius-lg);
+    width: 120px; height: 80px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 6px;
+  }
+  .elevation-label { font-size: 11px; font-weight: 600; color: var(--gray-60); }
+
+  /* ── COMPONENTS GRID ── */
+  .comp-section { margin-bottom: 72px; }
+  .comp-section-title {
+    font-size: 18px; font-weight: 700; color: var(--text-primary);
+    margin-bottom: 24px; padding-bottom: 12px;
+    border-bottom: 2px solid var(--green-20);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .comp-section-title .pill {
+    font-size: 10px; font-weight: 600; padding: 2px 8px;
+    border-radius: var(--radius-full); background: var(--green-10); color: var(--green-100);
+    letter-spacing: 0.04em; text-transform: uppercase;
+  }
+  .comp-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; margin-bottom: 16px; }
+  .comp-label {
+    font-size: 11px; font-weight: 500; color: var(--gray-60);
+    margin-bottom: 8px; letter-spacing: 0.03em;
+  }
+  .comp-card {
+    background: white; border-radius: var(--radius-xl);
+    padding: 28px; border: 1px solid var(--border);
+    flex: 1; min-width: 200px;
+  }
+  .comp-card-wide {
+    background: white; border-radius: var(--radius-xl);
+    padding: 28px; border: 1px solid var(--border);
+    width: 100%;
+  }
+
+  /* ── BUTTONS ── */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    gap: 8px; border: none; cursor: pointer;
+    font-family: 'Poppins', sans-serif; font-weight: 500;
+    transition: all 0.15s; text-decoration: none;
+  }
+  .btn-primary {
+    background: var(--green-100); color: white;
+    border-radius: var(--radius-md); padding: 12px 24px; font-size: 16px;
+    border: 1px solid #6EB18A;
+    box-shadow: 0px 2px 6px rgba(0,0,0,0.12);
+  }
+  .btn-primary:hover { background: #35a058; transform: translateY(-1px); box-shadow: var(--shadow-3); }
+  .btn-primary:active { transform: translateY(0); }
+
+  .btn-secondary {
+    background: white; color: var(--green-100);
+    border-radius: var(--radius-md); padding: 12px 24px; font-size: 16px;
+    border: 1.5px solid var(--green-100);
+    box-shadow: var(--shadow-1);
+  }
+  .btn-secondary:hover { background: var(--green-10); transform: translateY(-1px); }
+
+  .btn-ghost {
+    background: transparent; color: var(--green-100);
+    border-radius: var(--radius-md); padding: 12px 24px; font-size: 16px;
+    border: 1.5px solid transparent;
+  }
+  .btn-ghost:hover { background: var(--green-10); }
+
+  .btn-danger {
+    background: var(--error-100); color: white;
+    border-radius: var(--radius-md); padding: 12px 24px; font-size: 16px;
+    border: 1px solid #c5163a;
+    box-shadow: 0px 2px 6px rgba(223,28,65,0.2);
+  }
+  .btn-danger:hover { background: #c7173b; transform: translateY(-1px); }
+
+  .btn-sm { padding: 8px 16px; font-size: 14px; border-radius: var(--radius-md); }
+  .btn-lg { padding: 16px 32px; font-size: 18px; border-radius: var(--radius-lg); }
+  .btn-xs { padding: 4px 12px; font-size: 12px; border-radius: var(--radius-sm); }
+  .btn-icon {
+    width: 40px; height: 40px; border-radius: var(--radius-md);
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--green-10); color: var(--green-100); border: none; cursor: pointer;
+    font-size: 18px; transition: all 0.15s;
+  }
+  .btn-icon:hover { background: var(--green-20); transform: scale(1.05); }
+  .btn-disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* ── BADGES ── */
+  .badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 24px; height: 24px; border-radius: var(--radius-md);
+    font-size: 12px; font-weight: 700;
+    background: var(--green-100); color: white;
+    font-family: 'Poppins', sans-serif;
+  }
+  .badge-lg { width: 32px; height: 32px; font-size: 14px; border-radius: 10px; }
+  .badge-sm { width: 18px; height: 18px; font-size: 10px; border-radius: 5px; }
+  .badge-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--green-100); display: inline-block; }
+  .badge-orange { background: var(--orange-100); }
+  .badge-error { background: var(--error-100); }
+  .badge-gray { background: var(--gray-60); }
+
+  /* ── ALERTS ── */
+  .alert {
+    display: flex; gap: 12px; padding: 14px 16px;
+    border-radius: var(--radius-lg); margin-bottom: 10px;
+    align-items: flex-start; font-size: 14px;
+  }
+  .alert-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+  .alert-content { flex: 1; }
+  .alert-title { font-weight: 600; margin-bottom: 2px; font-size: 14px; }
+  .alert-desc { font-size: 13px; opacity: 0.85; line-height: 1.5; }
+  .alert-success { background: var(--green-10); color: #024632; border: 1px solid var(--green-40); }
+  .alert-error { background: #FEF2F4; color: #7D1025; border: 1px solid #F5B8C4; }
+  .alert-warning { background: #FFF8F0; color: #7A3B0D; border: 1px solid #FDD0A2; }
+  .alert-info { background: #EEF2FF; color: #1E3A8A; border: 1px solid #BFDBFE; }
+
+  /* ── TOAST ── */
+  .toast {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: white; border: 1px solid var(--border);
+    border-radius: var(--radius-md); padding: 8px 12px;
+    box-shadow: 0px 16px 40px -8px rgba(88,92,95,0.16);
+    font-size: 14px; font-family: 'Inter', sans-serif;
+  }
+  .toast-icon { width: 20px; height: 20px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; flex-shrink: 0; }
+  .toast-icon-success { background: #38C793; color: white; }
+  .toast-icon-warning { background: var(--warning); color: white; }
+  .toast-icon-error { background: var(--error-100); color: white; }
+  .toast-close { color: var(--gray-60); cursor: pointer; font-size: 16px; margin-left: 8px; }
+
+  /* ── TEXT FIELDS ── */
+  .field-wrapper { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+  .field-label { font-size: 14px; font-weight: 500; color: var(--text-primary); }
+  .field-input {
+    width: 100%; height: 56px; padding: 0 16px;
+    border: 1.5px solid var(--border); border-radius: var(--radius-md);
+    font-family: 'Poppins', sans-serif; font-size: 14px; color: var(--text-primary);
+    background: white; outline: none; transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .field-input:focus { border-color: var(--green-100); box-shadow: 0 0 0 3px rgba(62,174,100,0.12); }
+  .field-input::placeholder { color: var(--gray-40); }
+  .field-input.error { border-color: var(--error-100); }
+  .field-input.error:focus { box-shadow: 0 0 0 3px rgba(223,28,65,0.12); }
+  .field-input.success { border-color: var(--green-100); }
+  .field-helper { font-size: 12px; color: var(--gray-60); }
+  .field-helper.error { color: var(--error-100); }
+  .field-input-icon { position: relative; }
+  .field-input-icon input { padding-left: 42px; }
+  .field-input-icon .icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--gray-60); font-size: 16px; }
+  .field-textarea {
+    width: 100%; padding: 14px 16px; min-height: 100px;
+    border: 1.5px solid var(--border); border-radius: var(--radius-md);
+    font-family: 'Poppins', sans-serif; font-size: 14px; color: var(--text-primary);
+    background: white; outline: none; resize: vertical;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .field-textarea:focus { border-color: var(--green-100); box-shadow: 0 0 0 3px rgba(62,174,100,0.12); }
+
+  /* ── SELECT ── */
+  .field-select {
+    width: 100%; height: 56px; padding: 0 40px 0 16px;
+    border: 1.5px solid var(--border); border-radius: var(--radius-md);
+    font-family: 'Poppins', sans-serif; font-size: 14px; color: var(--text-primary);
+    background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23848281' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center;
+    appearance: none; outline: none; cursor: pointer;
+    transition: border-color 0.15s;
+  }
+  .field-select:focus { border-color: var(--green-100); box-shadow: 0 0 0 3px rgba(62,174,100,0.12); }
+
+  /* ── CHECKBOX ── */
+  .checkbox-item { display: flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; }
+  .checkbox-box {
+    width: 20px; height: 20px; border-radius: 5px;
+    border: 2px solid var(--border); background: white;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; transition: all 0.15s; font-size: 12px; color: white;
+  }
+  .checkbox-item.checked .checkbox-box { background: var(--green-100); border-color: var(--green-100); }
+  .checkbox-item.indeterminate .checkbox-box { background: var(--green-100); border-color: var(--green-100); }
+  .checkbox-label { font-size: 14px; color: var(--text-primary); font-weight: 400; }
+  .checkbox-item.disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* ── RADIO ── */
+  .radio-item { display: flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; }
+  .radio-circle {
+    width: 20px; height: 20px; border-radius: 50%;
+    border: 2px solid var(--border); background: white;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; transition: all 0.15s;
+  }
+  .radio-item.checked .radio-circle { border-color: var(--green-100); }
+  .radio-item.checked .radio-circle::after { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--green-100); }
+  .radio-label { font-size: 14px; color: var(--text-primary); }
+
+  /* ── TOGGLE ── */
+  .toggle-track {
+    width: 44px; height: 26px; border-radius: 13px;
+    background: var(--gray-20); position: relative; cursor: pointer;
+    transition: background 0.2s;
+    display: inline-block; flex-shrink: 0;
+  }
+  .toggle-track.on { background: var(--green-100); }
+  .toggle-thumb {
+    position: absolute; top: 3px; left: 3px;
+    width: 20px; height: 20px; border-radius: 50%;
+    background: white; box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    transition: left 0.2s;
+  }
+  .toggle-track.on .toggle-thumb { left: 21px; }
+  .toggle-item { display: flex; align-items: center; gap: 10px; }
+  .toggle-label { font-size: 14px; color: var(--text-primary); }
+
+  /* ── CHIPS ── */
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 12px; border-radius: var(--radius-full);
+    font-size: 13px; font-weight: 500; cursor: pointer;
+    transition: all 0.15s; white-space: nowrap;
+  }
+  .chip-default { background: white; border: 1.5px solid var(--border); color: var(--text-primary); }
+  .chip-default:hover { border-color: var(--green-100); color: var(--green-100); }
+  .chip-selected { background: var(--green-10); border: 1.5px solid var(--green-100); color: var(--green-100); }
+  .chip-filled { background: var(--green-100); border: 1.5px solid var(--green-100); color: white; }
+  .chip-orange { background: var(--orange-10); border: 1.5px solid var(--orange-100); color: #7A3B0D; }
+  .chip-remove { font-size: 16px; line-height: 1; opacity: 0.6; }
+  .chip-remove:hover { opacity: 1; }
+
+  /* ── CARDS ── */
+  .ds-card {
+    background: white; border-radius: var(--radius-xl);
+    border: 1px solid var(--border); overflow: hidden;
+    box-shadow: var(--shadow-1);
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .ds-card:hover { box-shadow: var(--shadow-3); transform: translateY(-2px); }
+  .ds-card-img { width: 100%; height: 140px; background: var(--green-10); display: flex; align-items: center; justify-content: center; }
+  .ds-card-body { padding: 20px; }
+  .ds-card-title { font-size: 16px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px; }
+  .ds-card-desc { font-size: 13px; color: var(--gray-60); line-height: 1.5; margin-bottom: 16px; }
+  .ds-card-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; }
+
+  .ds-card-stat {
+    background: white; border-radius: var(--radius-xl);
+    border: 1px solid var(--border); padding: 24px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .ds-card-stat-label { font-size: 12px; color: var(--gray-60); font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; }
+  .ds-card-stat-value { font-size: 32px; font-weight: 700; color: var(--text-primary); line-height: 1; }
+  .ds-card-stat-sub { font-size: 12px; color: var(--green-100); font-weight: 500; }
+
+  /* ── AVATAR ── */
+  .avatar {
+    border-radius: 50%; background: var(--green-20);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-weight: 600; color: var(--green-100); flex-shrink: 0;
+    background-size: cover; background-position: center;
+  }
+  .avatar-xl { width: 56px; height: 56px; font-size: 20px; }
+  .avatar-lg { width: 44px; height: 44px; font-size: 16px; }
+  .avatar-md { width: 36px; height: 36px; font-size: 14px; }
+  .avatar-sm { width: 28px; height: 28px; font-size: 11px; }
+  .avatar-group { display: flex; }
+  .avatar-group .avatar { border: 2px solid white; margin-left: -10px; }
+  .avatar-group .avatar:first-child { margin-left: 0; }
+  .avatar-green { background: var(--green-20); color: var(--green-100); }
+  .avatar-orange { background: var(--orange-10); color: #7A3B0D; }
+  .avatar-brown { background: var(--brown-10); color: var(--brown-100); }
+  .avatar-error { background: #FEF2F4; color: var(--error-100); }
+
+  /* ── TOOLTIP ── */
+  .tooltip-wrapper { position: relative; display: inline-flex; }
+  .tooltip-box {
+    position: absolute; bottom: calc(100% + 10px); left: 50%; transform: translateX(-50%);
+    background: white; border-radius: var(--radius-sm);
+    border: 1px solid rgba(226,228,233,0); padding: 4px 10px;
+    box-shadow: 0px 1px 2px rgba(228,229,231,0.24), 0px 12px 24px rgba(134,140,152,0.12);
+    font-size: 13px; font-family: 'Inter', sans-serif; color: var(--text-primary);
+    white-space: nowrap; pointer-events: none;
+    opacity: 0; transition: opacity 0.15s;
+  }
+  .tooltip-box::after {
+    content: ''; position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
+    border: 5px solid transparent; border-top-color: white;
+  }
+  .tooltip-wrapper:hover .tooltip-box { opacity: 1; }
+  .tooltip-dark .tooltip-box { background: var(--gray-100); color: white; }
+  .tooltip-dark .tooltip-box::after { border-top-color: var(--gray-100); }
+
+  /* ── BREADCRUMB ── */
+  .breadcrumb { display: flex; align-items: center; gap: 6px; font-size: 14px; font-family: 'Inter', sans-serif; }
+  .breadcrumb-item { color: var(--gray-60); cursor: pointer; }
+  .breadcrumb-item:hover { color: var(--green-100); }
+  .breadcrumb-sep { color: var(--gray-40); font-size: 16px; }
+  .breadcrumb-item.active { color: var(--text-primary); font-weight: 500; cursor: default; }
+
+  /* ── SEARCH ── */
+  .search-wrapper { position: relative; width: 100%; }
+  .search-input {
+    width: 100%; height: 48px; padding: 0 44px 0 44px;
+    border: 1.5px solid var(--border); border-radius: var(--radius-full);
+    font-family: 'Poppins', sans-serif; font-size: 14px; color: var(--text-primary);
+    background: white; outline: none; transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .search-input:focus { border-color: var(--green-100); box-shadow: 0 0 0 3px rgba(62,174,100,0.12); }
+  .search-input::placeholder { color: var(--gray-40); }
+  .search-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--gray-60); font-size: 18px; }
+  .search-clear { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: var(--gray-60); font-size: 18px; cursor: pointer; }
+
+  /* ── SLIDER ── */
+  .slider-wrapper { padding: 8px 0; }
+  input[type=range] {
+    -webkit-appearance: none; width: 100%; height: 4px;
+    border-radius: 2px; background: var(--green-20); outline: none;
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 20px; height: 20px; border-radius: 50%;
+    background: var(--green-100); cursor: pointer;
+    box-shadow: 0 0 0 4px rgba(62,174,100,0.15), var(--shadow-2);
+    transition: box-shadow 0.15s;
+  }
+  input[type=range]::-webkit-slider-thumb:hover { box-shadow: 0 0 0 6px rgba(62,174,100,0.2), var(--shadow-2); }
+
+  /* ── MODAL ── */
+  .modal-backdrop {
+    background: rgba(0,0,0,0.4); border-radius: var(--radius-xl);
+    padding: 40px; display: flex; align-items: center; justify-content: center;
+    min-height: 220px;
+  }
+  .modal-box {
+    background: white; border-radius: var(--radius-xl);
+    padding: 32px; max-width: 400px; width: 100%;
+    box-shadow: 0 24px 64px rgba(0,0,0,0.2);
+  }
+  .modal-title { font-size: 20px; font-weight: 700; color: var(--text-primary); margin-bottom: 8px; }
+  .modal-desc { font-size: 14px; color: var(--gray-60); line-height: 1.6; margin-bottom: 24px; }
+  .modal-actions { display: flex; gap: 12px; justify-content: flex-end; }
+
+  /* ── MENU / DROPDOWN ── */
+  .menu-box {
+    background: white; border: 1px solid var(--border);
+    border-radius: var(--radius-lg); overflow: hidden;
+    box-shadow: var(--shadow-4); min-width: 200px;
+  }
+  .menu-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 16px; font-size: 14px; color: var(--text-primary);
+    cursor: pointer; transition: background 0.1s;
+  }
+  .menu-item:hover { background: var(--surface); }
+  .menu-item.active { background: var(--green-10); color: var(--green-100); font-weight: 500; }
+  .menu-item.danger { color: var(--error-100); }
+  .menu-item.danger:hover { background: #FEF2F4; }
+  .menu-divider { height: 1px; background: var(--border); margin: 4px 0; }
+  .menu-icon { font-size: 16px; width: 20px; text-align: center; }
+
+  /* ── DIVIDERS ── */
+  .divider { height: 1px; background: var(--border); margin: 12px 0; }
+  .divider-text {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 12px; font-weight: 500; color: var(--gray-60);
+  }
+  .divider-text::before, .divider-text::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .divider-thick { height: 3px; background: var(--green-20); border-radius: 2px; margin: 12px 0; }
+
+  /* ── LIST ITEMS ── */
+  .list-item {
+    display: flex; align-items: center; gap: 12px; padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .list-item:last-child { border-bottom: none; }
+  .list-item-lead { width: 40px; height: 40px; border-radius: var(--radius-md); background: var(--green-10); display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+  .list-item-content { flex: 1; }
+  .list-item-title { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+  .list-item-subtitle { font-size: 12px; color: var(--gray-60); margin-top: 1px; }
+  .list-item-trail { font-size: 12px; color: var(--gray-60); }
+
+  /* ── STATUS TAGS ── */
+  .tag {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 4px 10px; border-radius: var(--radius-full);
+    font-size: 12px; font-weight: 600; letter-spacing: 0.02em;
+  }
+  .tag-green { background: var(--green-10); color: #024632; }
+  .tag-orange { background: var(--orange-10); color: #7A3B0D; }
+  .tag-error { background: #FEF2F4; color: var(--error-100); }
+  .tag-gray { background: var(--gray-10); color: var(--gray-80); }
+  .tag-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+
+  /* ── ICONS ── */
+  .icon-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+  .icon-item {
+    width: 52px; height: 52px; border-radius: var(--radius-md);
+    background: var(--surface); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; cursor: default;
+    transition: all 0.15s;
+  }
+  .icon-item:hover { background: var(--green-10); border-color: var(--green-100); transform: scale(1.08); }
+
+  /* ── PROGRESS ── */
+  .progress-bar { height: 8px; border-radius: 4px; background: var(--green-20); overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 4px; background: var(--green-100); transition: width 0.3s; }
+  .progress-fill-orange { background: var(--orange-100); }
+  .progress-fill-error { background: var(--error-100); }
+
+  /* ── RADIUS SHOWCASE ── */
+  .radius-grid { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-end; }
+  .radius-item { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .radius-box { background: var(--green-10); border: 2px solid var(--green-40); width: 56px; height: 56px; }
+  .radius-val { font-size: 11px; font-weight: 600; color: var(--gray-60); }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--dark-green-100); color: rgba(255,255,255,0.7);
+    padding: 48px 60px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-brand { font-size: 20px; font-weight: 700; color: white; }
+  .footer-version { font-size: 13px; color: rgba(255,255,255,0.4); margin-top: 4px; }
+  .footer-right { text-align: right; font-size: 13px; }
+
+  /* ── UTILITY ── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .flex { display: flex; }
+  .flex-wrap { flex-wrap: wrap; }
+  .gap-2 { gap: 8px; }
+  .gap-3 { gap: 12px; }
+  .gap-4 { gap: 16px; }
+  .items-center { align-items: center; }
+  .mb-4 { margin-bottom: 16px; }
+  .mb-6 { margin-bottom: 24px; }
+
+  @media (max-width: 768px) {
+    .section { padding: 48px 24px; }
+    .hero { padding: 80px 24px 60px; }
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .hero-stats { display: none; }
+    .hero-title { font-size: 36px; }
+    .nav { padding: 0 16px; }
+    .footer { flex-direction: column; gap: 20px; text-align: center; }
+    .footer-right { text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-logo"><div class="dot"></div>Refuturiza</div>
+  <div class="nav-links">
+    <a href="#colors" class="nav-link">Cores</a>
+    <a href="#typography" class="nav-link">Tipografia</a>
+    <a href="#spacing" class="nav-link">Espaçamento</a>
+    <a href="#components" class="nav-link">Componentes</a>
+    <a href="#buttons" class="nav-link">Botões</a>
+    <a href="#forms" class="nav-link">Formulários</a>
+    <a href="#feedback" class="nav-link">Feedback</a>
+    <a href="#data" class="nav-link">Dados</a>
+  </div>
+  <div class="nav-badge">v2.0</div>
+</nav>
+
+<main class="main">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">Design System</div>
+    <h1 class="hero-title">Refuturiza<br><span>Design System</span></h1>
+    <p class="hero-subtitle">Guia visual completo de componentes, tokens e padrões para criar experiências consistentes e acessíveis em todos os produtos Refuturiza.</p>
+    <div class="hero-chips">
+      <span class="hero-chip">Cores</span>
+      <span class="hero-chip">Tipografia</span>
+      <span class="hero-chip">Botões</span>
+      <span class="hero-chip">Formulários</span>
+      <span class="hero-chip">Cards</span>
+      <span class="hero-chip">Alertas</span>
+      <span class="hero-chip">Ícones</span>
+      <span class="hero-chip">Avatares</span>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="hero-stat-num">28</div><div class="hero-stat-label">Páginas</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">928</div><div class="hero-stat-label">Componentes</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">44K</div><div class="hero-stat-label">Nodes</div></div>
+  </div>
+</section>
+
+<!-- COLORS -->
+<section class="section" id="colors">
+  <div class="section-header">
+    <div class="section-tag">Tokens</div>
+    <h2 class="section-title">Cores</h2>
+    <p class="section-desc">Use as cores para reforçar a identidade visual da marca e criar experiências acessíveis, consistentes e harmoniosas em todos os produtos.</p>
+  </div>
+
+  <div class="color-group">
+    <div class="color-group-title">Verde Primário</div>
+    <div class="color-row">
+      <div class="color-swatch"><div class="color-chip" style="background:#024632"></div><div class="color-name">100</div><div class="color-hex">#024632</div></div>
+      <div class="color-swatch"><div class="color-chip" style="background:#3EAE64"></div><div class="color-name">80</div><div class="color-hex">#3EAE64</div></div>
+      <div class="color-swatch"><div class="color-chip" style="background:#42C983"></div><div class="color-name">60</div><div class="color-hex">#42C983</div></div>
+      <div class="color-swatch"><div class="color-chip" style="background:#71D6A2"></div><div class="color-name">40</div><div class="color-hex">#71D6A2</div></div>
+      <div class="color-swatch"><div class="color-chip" style="background:#A0E4C1"></div><div class="color-name">20</div><div class="color-hex">#A0E4C1</div></div>
+      <div class="color-swatch"><div class="color-chip" style="background:#CFF1E0"></div><div class="color-name">10</div><div class="color-hex">#CFF1E0</div></div>
+      <div class="color-swatch"><div class="color-chip" style="background:#E7F8EF"></div><div class="color-name">05</div><div class="color-hex">#E7F8EF</div></div>
+    </div>
+  </div>
+
+  <div class="color-group">
+    <div class="color-group-title">Verde Escuro — Secundário</div>
+    <div class="color-row">
+      <div class="color-swatch"><div class="color-chip" style="background:#024632"></div><div class="color-name">100</div><div class="color-hex">#024632</div></div>
+      <div class="color-swatch"><div class="color-chip" style="background:#346B5B"></div><div class="color-name">80</div><div class="color-hex">#346B5B</div></div>
+      <div class="color-swatch"><div class="color-chip" style="background:#679084"></div><div class="color-name">60</div><div class="color-hex">#679084</div></div>
+      <div class="color-swatch"><div class="color-chip" style="background:#99B5AD"></div><div class="color-name">40</div><div class="color-hex">#99B5AD</div></div>
+      <div class="color-swatch"><div class="color-chip" style="background:#CCDAD6"></div><div class="color-name">20</div><div class="color-hex">#CCDAD6</div></div>
+      <div class="color-swatch"><div class="color-chip" style="background:#E5ECEA"></div><div class="color-name">10</div><div class="color-hex">#E5ECEA</div></div>
+    </div>
+  </div>
+
+  <div class="color-group">
+    <div class="color-group-title">Laranja — Secundário</div>
+    <div class="color-row">
+      <div class="color-swatch"><div class="color-chip" style="background:#FE930D"></div><div class="color-name">100</div><div class="color-hex">#FE930D</div></div>
+      <div class="color-swatch"><div class="color-chip" style="background:#FEA83D"></div><div class="color-name">80</div><div class="color-hex">#FEA83D</div></div>
+      <div class="color-swatch"><div class="color-chip" style="background:#FEBE6D"></div><div class="color-name">60</div><div class="color-hex">#FEBE6D</div></div>
+      <div class="color-swatch"><div class="color-chip" style="background:#FED39E"></div><div class="color-name">40</div><div class="color-hex">#FED39E</div></div>
+      <div class="color-swatch"><div class="color-chip" style="background:#FEE9CE"></div><div class="color-name">20</div><div class="color-hex">#FEE9CE</div></div>
+      <div class="color-swatch"><div class="color-chip" style="background:#FEF4E6"></div><div class="color-name">10</div><div class="color-hex">#FEF4E6</div></div>
+    </div>
+  </div>
+
+  <div class="color-group">
+    <div class="color-group-title">Marrom — Secundário</div>
+    <div class="color-row">
+      <div class="color-swatch"><div class="color-chip" style="background:#6F5F4F"></div><div class="color-name">100</div><div class="color-hex">#6F5F4F</div></div>
+      <div class="color-swatch"><div class="color-chip" style="background:#8B7F72"></div><div class="color-name">80</div><div class="color-hex">#8B7F72</div></div>
+      <div class="color-swatch"><div class="color-chip" style="background:#A89F95"></div><div class="color-name">60</div><div class="color-hex">#A89F95</div></div>
+      <div class="color-swatch"><div class="color-chip" style="background:#C5BFB8"></div><div class="color-name">40</div><div class="color-hex">#C5BFB8</div></div>
+      <div class="color-swatch"><div class="color-chip" style="background:#E2DFDB"></div><div class="color-name">20</div><div class="color-hex">#E2DFDB</div></div>
+      <div class="color-swatch"><div class="color-chip" style="background:#F0EFED"></div><div class="color-name">10</div><div class="color-hex">#F0EFED</div></div>
+    </div>
+  </div>
+
+  <div class="color-group">
+    <div class="color-group-title">Cinza — Secundário</div>
+    <div class="color-row">
+      <div class="color-swatch"><div class="color-chip" style="background:#322F2E"></div><div class="color-name">100</div><div class="color-hex">#322F2E</div></div>
+      <div class="color-swatch"><div class="color-chip" style="background:#5B5857"></div><div class="color-name">80</div><div class="color-hex">#5B5857</div></div>
+      <div class="color-swatch"><div class="color-chip" style="background:#848281"></div><div class="color-name">60</div><div class="color-hex">#848281</div></div>
+      <div class="color-swatch"><div class="color-chip" style="background:#ADABAB"></div><div class="color-name">40</div><div class="color-hex">#ADABAB</div></div>
+      <div class="color-swatch"><div class="color-chip" style="background:#D6D5D5"></div><div class="color-name">20</div><div class="color-hex">#D6D5D5</div></div>
+      <div class="color-swatch"><div class="color-chip" style="background:#EAEAEA"></div><div class="color-name">10</div><div class="color-hex">#EAEAEA</div></div>
+    </div>
+  </div>
+
+  <div class="color-group">
+    <div class="color-group-title">Sistema</div>
+    <div class="color-row">
+      <div class="color-swatch"><div class="color-chip" style="background:#DF1C41"></div><div class="color-name">Error</div><div class="color-hex">#DF1C41</div></div>
+      <div class="color-swatch"><div class="color-chip" style="background:#E23354"></div><div class="color-name">Error 80</div><div class="color-hex">#E23354</div></div>
+      <div class="color-swatch"><div class="color-chip" style="background:#E54967"></div><div class="color-name">Error 60</div><div class="color-hex">#E54967</div></div>
+      <div class="color-swatch"><div class="color-chip" style="background:#E9607A"></div><div class="color-name">Error 40</div><div class="color-hex">#E9607A</div></div>
+      <div class="color-swatch"><div class="color-chip" style="background:#EC778D"></div><div class="color-name">Error 20</div><div class="color-hex">#EC778D</div></div>
+      <div class="color-swatch"><div class="color-chip" style="background:#F17B2C"></div><div class="color-name">Warning</div><div class="color-hex">#F17B2C</div></div>
+      <div class="color-swatch"><div class="color-chip" style="background:#000000"></div><div class="color-name">Black</div><div class="color-hex">#000000</div></div>
+      <div class="color-swatch"><div class="color-chip" style="background:#FFFFFF; border: 1px solid #E2E4E9"></div><div class="color-name">White</div><div class="color-hex">#FFFFFF</div></div>
+    </div>
+  </div>
+
+  <div class="color-group" style="margin-bottom:0">
+    <div class="color-group-title">Acentos de Produto</div>
+    <div class="color-row">
+      <div class="color-swatch"><div class="color-chip" style="background:#FF4C39"></div><div class="color-name">Coral</div><div class="color-hex">#FF4C39</div></div>
+      <div class="color-swatch"><div class="color-chip" style="background:#FF6514"></div><div class="color-name">Orange</div><div class="color-hex">#FF6514</div></div>
+      <div class="color-swatch"><div class="color-chip" style="background:#63D9A7"></div><div class="color-name">Mint</div><div class="color-hex">#63D9A7</div></div>
+      <div class="color-swatch"><div class="color-chip" style="background:#77C993"></div><div class="color-name">Light Green</div><div class="color-hex">#77C993</div></div>
+      <div class="color-swatch"><div class="color-chip" style="background:#DD7D33"></div><div class="color-name">Amber</div><div class="color-hex">#DD7D33</div></div>
+      <div class="color-swatch"><div class="color-chip" style="background:#9BAF72"></div><div class="color-name">Sage</div><div class="color-hex">#9BAF72</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TYPOGRAPHY -->
+<section class="section" id="typography">
+  <div class="section-header">
+    <div class="section-tag">Tokens</div>
+    <h2 class="section-title">Tipografia</h2>
+    <p class="section-desc">Poppins como fonte primária. Inter e Roboto para contextos de interface e dados.</p>
+  </div>
+
+  <div class="comp-card-wide" style="margin-bottom:24px">
+    <div class="type-row">
+      <div class="type-meta"><div class="type-meta-name">Display Large</div><div class="type-meta-detail">Poppins Bold · 48px · -0.03em</div></div>
+      <div class="type-sample" style="font-family:Poppins;font-weight:700;font-size:48px;letter-spacing:-0.03em;line-height:1.05">Refuturiza</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta"><div class="type-meta-name">Display Medium</div><div class="type-meta-detail">Poppins Bold · 36px · -0.025em</div></div>
+      <div class="type-sample" style="font-family:Poppins;font-weight:700;font-size:36px;letter-spacing:-0.025em;line-height:1.1">Refuturiza</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta"><div class="type-meta-name">Headline Large</div><div class="type-meta-detail">Poppins SemiBold · 28px · -0.25px</div></div>
+      <div class="type-sample" style="font-family:Poppins;font-weight:600;font-size:28px;letter-spacing:-0.25px;line-height:1.25">Headline Large</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta"><div class="type-meta-name">Headline Medium</div><div class="type-meta-detail">Poppins SemiBold · 24px · -0.25px</div></div>
+      <div class="type-sample" style="font-family:Poppins;font-weight:600;font-size:24px;letter-spacing:-0.25px;line-height:1.25">Headline Medium</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta"><div class="type-meta-name">Title Large</div><div class="type-meta-detail">Poppins Medium · 20px</div></div>
+      <div class="type-sample" style="font-family:Poppins;font-weight:500;font-size:20px;line-height:1.3">Title Large</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta"><div class="type-meta-name">Title Medium</div><div class="type-meta-detail">Poppins Medium · 16px</div></div>
+      <div class="type-sample" style="font-family:Poppins;font-weight:500;font-size:16px;line-height:1.4">Title Medium</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta"><div class="type-meta-name">Label Large</div><div class="type-meta-detail">Poppins Medium · 14px · +0.1</div></div>
+      <div class="type-sample" style="font-family:Poppins;font-weight:500;font-size:14px;letter-spacing:0.1px;line-height:1.4">Label Large</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta"><div class="type-meta-name">Label Medium</div><div class="type-meta-detail">Poppins Medium · 12px · +0.5</div></div>
+      <div class="type-sample" style="font-family:Poppins;font-weight:500;font-size:12px;letter-spacing:0.5px;line-height:1.4">Label Medium</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta"><div class="type-meta-name">Body Large</div><div class="type-meta-detail">Poppins Regular · 16px · +0.5</div></div>
+      <div class="type-sample" style="font-family:Poppins;font-weight:400;font-size:16px;letter-spacing:0.5px;line-height:1.6">O texto de corpo deve ser claro e legível, com espaçamento adequado para leitura confortável.</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta"><div class="type-meta-name">Body Medium</div><div class="type-meta-detail">Poppins Regular · 14px · +0.25</div></div>
+      <div class="type-sample" style="font-family:Poppins;font-weight:400;font-size:14px;letter-spacing:0.25px;line-height:1.6">Texto de corpo para uso geral em interfaces e descrições de componentes.</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta"><div class="type-meta-name">Body Small</div><div class="type-meta-detail">Poppins Regular · 12px · +0.4</div></div>
+      <div class="type-sample" style="font-family:Poppins;font-weight:400;font-size:12px;letter-spacing:0.4px;line-height:1.6;color:var(--gray-60)">Texto auxiliar, legendas e metadados com leitura secundária.</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta"><div class="type-meta-name">Button</div><div class="type-meta-detail">Poppins Medium · 16px · -0.006em</div></div>
+      <div class="type-sample" style="font-family:Poppins;font-weight:500;font-size:16px;letter-spacing:-0.006em">Botão</div>
+    </div>
+    <div class="type-row" style="border-bottom:none">
+      <div class="type-meta"><div class="type-meta-name">Inter / Dados</div><div class="type-meta-detail">Inter Regular · 14px</div></div>
+      <div class="type-sample" style="font-family:Inter;font-weight:400;font-size:14px;line-height:1.5">Interface text, supporting labels and data display.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SPACING & ELEVATION -->
+<section class="section" id="spacing">
+  <div class="section-header">
+    <div class="section-tag">Tokens</div>
+    <h2 class="section-title">Espaçamento, Raios & Sombras</h2>
+    <p class="section-desc">Escalas consistentes para layout, bordas e elevação.</p>
+  </div>
+
+  <div class="grid-3">
+    <!-- Spacing -->
+    <div class="comp-card">
+      <div class="comp-label">Espaçamento</div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div style="background:var(--green-20);height:20px;width:4px;border-radius:2px;flex-shrink:0"></div>
+          <span style="font-size:12px;color:var(--gray-60);width:40px">4px</span>
+          <span style="font-size:11px;color:var(--gray-40);font-family:monospace">--sp-1</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <div style="background:var(--green-40);height:20px;width:8px;border-radius:2px;flex-shrink:0"></div>
+          <span style="font-size:12px;color:var(--gray-60);width:40px">8px</span>
+          <span style="font-size:11px;color:var(--gray-40);font-family:monospace">--sp-2</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <div style="background:var(--green-60);height:20px;width:12px;border-radius:2px;flex-shrink:0"></div>
+          <span style="font-size:12px;color:var(--gray-60);width:40px">12px</span>
+          <span style="font-size:11px;color:var(--gray-40);font-family:monospace">--sp-3</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <div style="background:var(--green-80);height:20px;width:16px;border-radius:2px;flex-shrink:0"></div>
+          <span style="font-size:12px;color:var(--gray-60);width:40px">16px</span>
+          <span style="font-size:11px;color:var(--gray-40);font-family:monospace">--sp-4</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <div style="background:var(--green-100);height:20px;width:24px;border-radius:2px;flex-shrink:0"></div>
+          <span style="font-size:12px;color:var(--gray-60);width:40px">24px</span>
+          <span style="font-size:11px;color:var(--gray-40);font-family:monospace">--sp-6</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <div style="background:var(--dark-green-80);height:20px;width:32px;border-radius:2px;flex-shrink:0"></div>
+          <span style="font-size:12px;color:var(--gray-60);width:40px">32px</span>
+          <span style="font-size:11px;color:var(--gray-40);font-family:monospace">--sp-8</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <div style="background:var(--dark-green-100);height:20px;width:48px;border-radius:2px;flex-shrink:0"></div>
+          <span style="font-size:12px;color:var(--gray-60);width:40px">48px</span>
+          <span style="font-size:11px;color:var(--gray-40);font-family:monospace">--sp-12</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Border Radius -->
+    <div class="comp-card">
+      <div class="comp-label">Border Radius</div>
+      <div class="radius-grid">
+        <div class="radius-item"><div class="radius-box" style="border-radius:4px"></div><div class="radius-val">4px xs</div></div>
+        <div class="radius-item"><div class="radius-box" style="border-radius:6px"></div><div class="radius-val">6px sm</div></div>
+        <div class="radius-item"><div class="radius-box" style="border-radius:8px"></div><div class="radius-val">8px md</div></div>
+        <div class="radius-item"><div class="radius-box" style="border-radius:12px"></div><div class="radius-val">12px lg</div></div>
+        <div class="radius-item"><div class="radius-box" style="border-radius:16px"></div><div class="radius-val">16px xl</div></div>
+        <div class="radius-item"><div class="radius-box" style="border-radius:24px"></div><div class="radius-val">24px 2xl</div></div>
+        <div class="radius-item"><div class="radius-box" style="border-radius:9999px;width:80px;height:56px"></div><div class="radius-val">full</div></div>
+      </div>
+    </div>
+
+    <!-- Elevation -->
+    <div class="comp-card">
+      <div class="comp-label">Elevação — Light</div>
+      <div class="elevation-grid" style="flex-direction:column;gap:16px">
+        <div style="display:flex;align-items:center;gap:16px">
+          <div class="elevation-card" style="box-shadow:0px 1px 2px rgba(0,0,0,0.08);width:80px;height:52px"><span class="elevation-label">E1</span></div>
+          <span style="font-size:11px;color:var(--gray-60);font-family:monospace">0 1px 2px rgba(0,0,0,.08)</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:16px">
+          <div class="elevation-card" style="box-shadow:0px 2px 8px rgba(0,0,0,0.10);width:80px;height:52px"><span class="elevation-label">E2</span></div>
+          <span style="font-size:11px;color:var(--gray-60);font-family:monospace">0 2px 8px rgba(0,0,0,.10)</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:16px">
+          <div class="elevation-card" style="box-shadow:0px 4px 16px rgba(0,0,0,0.10);width:80px;height:52px"><span class="elevation-label">E3</span></div>
+          <span style="font-size:11px;color:var(--gray-60);font-family:monospace">0 4px 16px rgba(0,0,0,.10)</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:16px">
+          <div class="elevation-card" style="box-shadow:0px 8px 24px rgba(0,0,0,0.12);width:80px;height:52px"><span class="elevation-label">E4</span></div>
+          <span style="font-size:11px;color:var(--gray-60);font-family:monospace">0 8px 24px rgba(0,0,0,.12)</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:16px">
+          <div class="elevation-card" style="box-shadow:0px 16px 40px rgba(0,0,0,0.14);width:80px;height:52px"><span class="elevation-label">E5</span></div>
+          <span style="font-size:11px;color:var(--gray-60);font-family:monospace">0 16px 40px rgba(0,0,0,.14)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPONENTS -->
+<section class="section" id="components">
+  <div class="section-header">
+    <div class="section-tag">Componentes</div>
+    <h2 class="section-title">Biblioteca de Componentes</h2>
+    <p class="section-desc">Todos os componentes seguem os tokens de cor, tipografia e espaçamento definidos acima.</p>
+  </div>
+
+  <!-- BUTTONS -->
+  <div class="comp-section" id="buttons">
+    <div class="comp-section-title">Botões <span class="pill">Buttons</span></div>
+
+    <div class="comp-card-wide" style="margin-bottom:20px">
+      <div class="comp-label">Estilos</div>
+      <div class="comp-row">
+        <button class="btn btn-primary">Botão Primário</button>
+        <button class="btn btn-secondary">Botão Secundário</button>
+        <button class="btn btn-ghost">Botão Ghost</button>
+        <button class="btn btn-danger">Botão Danger</button>
+      </div>
+      <div class="divider"></div>
+      <div class="comp-label">Tamanhos</div>
+      <div class="comp-row items-center">
+        <button class="btn btn-primary btn-xs">X-Small</button>
+        <button class="btn btn-primary btn-sm">Small</button>
+        <button class="btn btn-primary">Medium</button>
+        <button class="btn btn-primary btn-lg">Large</button>
+      </div>
+      <div class="divider"></div>
+      <div class="comp-label">Com ícone & Estados</div>
+      <div class="comp-row items-center">
+        <button class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+          Adicionar
+        </button>
+        <button class="btn btn-secondary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Exportar
+        </button>
+        <button class="btn btn-icon" title="Config">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93A10 10 0 1 0 4.93 19.07A10 10 0 0 0 19.07 4.93Z"/></svg>
+        </button>
+        <button class="btn btn-primary btn-disabled" disabled>Desabilitado</button>
+        <button class="btn btn-secondary btn-disabled" disabled>Desabilitado</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BADGES & CHIPS -->
+  <div class="comp-section">
+    <div class="comp-section-title">Badges & Chips <span class="pill">Status</span></div>
+    <div class="grid-2">
+      <div class="comp-card">
+        <div class="comp-label">Badges</div>
+        <div class="comp-row items-center gap-2">
+          <span class="badge">3</span>
+          <span class="badge badge-lg">12</span>
+          <span class="badge badge-sm">1</span>
+          <span class="badge badge-dot"></span>
+          <span class="badge badge-orange">5</span>
+          <span class="badge badge-error">!</span>
+          <span class="badge badge-gray">9+</span>
+        </div>
+        <div style="margin-top:20px">
+          <div class="comp-label">Tags de Status</div>
+          <div class="comp-row items-center gap-2">
+            <span class="tag tag-green"><span class="tag-dot" style="background:#3EAE64"></span>Ativo</span>
+            <span class="tag tag-orange"><span class="tag-dot" style="background:#FE930D"></span>Pendente</span>
+            <span class="tag tag-error"><span class="tag-dot" style="background:#DF1C41"></span>Erro</span>
+            <span class="tag tag-gray"><span class="tag-dot" style="background:#848281"></span>Inativo</span>
+          </div>
+        </div>
+      </div>
+      <div class="comp-card">
+        <div class="comp-label">Chips</div>
+        <div class="comp-row gap-2">
+          <span class="chip chip-default">Design</span>
+          <span class="chip chip-selected">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+            Selecionado
+          </span>
+          <span class="chip chip-filled">Ativo</span>
+          <span class="chip chip-orange">Laranja</span>
+        </div>
+        <div class="comp-row gap-2" style="margin-top:10px">
+          <span class="chip chip-default">Vagas <span class="chip-remove">×</span></span>
+          <span class="chip chip-selected">Cursos <span class="chip-remove">×</span></span>
+          <span class="chip chip-default">Estágios</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AVATARS -->
+  <div class="comp-section">
+    <div class="comp-section-title">Avatares <span class="pill">Avatars</span></div>
+    <div class="comp-card-wide">
+      <div class="comp-label">Tamanhos</div>
+      <div class="comp-row items-center gap-3">
+        <div class="avatar avatar-xl avatar-green">RF</div>
+        <div class="avatar avatar-lg avatar-orange">AB</div>
+        <div class="avatar avatar-md avatar-brown">CM</div>
+        <div class="avatar avatar-sm avatar-error">DK</div>
+      </div>
+      <div class="divider"></div>
+      <div class="comp-label">Avatar Group</div>
+      <div class="comp-row items-center">
+        <div class="avatar-group">
+          <div class="avatar avatar-lg avatar-green">RF</div>
+          <div class="avatar avatar-lg avatar-orange">AB</div>
+          <div class="avatar avatar-lg avatar-brown">CM</div>
+          <div class="avatar avatar-lg" style="background:var(--gray-10);color:var(--gray-60)">+4</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ALERTS -->
+  <div class="comp-section" id="feedback">
+    <div class="comp-section-title">Alertas & Notificações <span class="pill">Feedback</span></div>
+    <div class="comp-card-wide" style="margin-bottom:20px">
+      <div class="comp-label">Alertas inline</div>
+      <div class="alert alert-success">
+        <span class="alert-icon">✓</span>
+        <div class="alert-content">
+          <div class="alert-title">Operação realizada com sucesso!</div>
+          <div class="alert-desc">Seu perfil foi atualizado. As alterações podem levar alguns instantes para aparecer.</div>
+        </div>
+      </div>
+      <div class="alert alert-error">
+        <span class="alert-icon">✕</span>
+        <div class="alert-content">
+          <div class="alert-title">Falha ao enviar</div>
+          <div class="alert-desc">Estamos com dificuldades no sistema, aguarde alguns instantes e tente novamente.</div>
+        </div>
+      </div>
+      <div class="alert alert-warning">
+        <span class="alert-icon">⚠</span>
+        <div class="alert-content">
+          <div class="alert-title">Sistema com instabilidade</div>
+          <div class="alert-desc">Algumas funcionalidades podem estar indisponíveis no momento.</div>
+        </div>
+      </div>
+      <div class="alert alert-info">
+        <span class="alert-icon">ℹ</span>
+        <div class="alert-content">
+          <div class="alert-title">Nova versão disponível</div>
+          <div class="alert-desc">Atualize para acessar as últimas funcionalidades e correções.</div>
+        </div>
+      </div>
+    </div>
+    <div class="comp-card-wide">
+      <div class="comp-label">Toast Notifications</div>
+      <div class="comp-row" style="flex-direction:column;gap:12px;align-items:flex-start">
+        <div class="toast">
+          <div class="toast-icon toast-icon-success">✓</div>
+          <span style="font-size:14px">9BOX criada com sucesso!</span>
+          <a style="font-size:13px;color:var(--green-100);margin-left:8px;text-decoration:underline;cursor:pointer">Ver detalhes</a>
+          <span class="toast-close">×</span>
+        </div>
+        <div class="toast">
+          <div class="toast-icon toast-icon-warning">⚠</div>
+          <span style="font-size:14px">Sistema com instabilidade</span>
+          <span class="toast-close">×</span>
+        </div>
+        <div class="toast">
+          <div class="toast-icon toast-icon-error">✕</div>
+          <span style="font-size:14px">Erro ao processar solicitação</span>
+          <span class="toast-close">×</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOOLTIPS -->
+  <div class="comp-section">
+    <div class="comp-section-title">Tooltips <span class="pill">Tooltips</span></div>
+    <div class="comp-card-wide">
+      <div class="comp-label">Passe o mouse para ver</div>
+      <div class="comp-row items-center gap-3" style="padding-top:24px">
+        <div class="tooltip-wrapper">
+          <button class="btn btn-secondary btn-sm">Light Tooltip</button>
+          <div class="tooltip-box">Em qual cargo você gostaria de trabalhar?</div>
+        </div>
+        <div class="tooltip-wrapper tooltip-dark">
+          <button class="btn btn-secondary btn-sm">Dark Tooltip</button>
+          <div class="tooltip-box">Clique para mais informações</div>
+        </div>
+        <div class="tooltip-wrapper">
+          <div class="btn-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+          </div>
+          <div class="tooltip-box">Informação adicional sobre este campo</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORMS -->
+  <div class="comp-section" id="forms">
+    <div class="comp-section-title">Campos de Texto <span class="pill">Forms</span></div>
+    <div class="grid-2">
+      <div class="comp-card">
+        <div class="comp-label">Estados de Input</div>
+        <div style="display:flex;flex-direction:column;gap:20px">
+          <div class="field-wrapper">
+            <label class="field-label">Nome completo</label>
+            <input class="field-input" placeholder="Ex: João Silva" type="text">
+            <span class="field-helper">Campo obrigatório</span>
+          </div>
+          <div class="field-wrapper">
+            <label class="field-label">E-mail <span style="color:var(--error-100)">*</span></label>
+            <div class="field-input-icon">
+              <span class="icon">✉</span>
+              <input class="field-input" placeholder="email@exemplo.com" type="email">
+            </div>
+          </div>
+          <div class="field-wrapper">
+            <label class="field-label">Campo com erro</label>
+            <input class="field-input error" value="email-invalido" type="text">
+            <span class="field-helper error">Por favor, insira um e-mail válido.</span>
+          </div>
+          <div class="field-wrapper">
+            <label class="field-label">Campo validado</label>
+            <input class="field-input success" value="joao.silva@email.com" type="text">
+          </div>
+        </div>
+      </div>
+      <div class="comp-card">
+        <div class="comp-label">Outros Campos</div>
+        <div style="display:flex;flex-direction:column;gap:20px">
+          <div class="field-wrapper">
+            <label class="field-label">Cargo</label>
+            <select class="field-select">
+              <option>Selecione um cargo</option>
+              <option>Desenvolvedor</option>
+              <option>Designer</option>
+              <option>Product Manager</option>
+            </select>
+          </div>
+          <div class="field-wrapper">
+            <label class="field-label">Buscar vagas</label>
+            <div class="search-wrapper">
+              <span class="search-icon">🔍</span>
+              <input class="search-input" placeholder="Ex: Designer UX" type="text">
+              <span class="search-clear">×</span>
+            </div>
+          </div>
+          <div class="field-wrapper">
+            <label class="field-label">Descrição</label>
+            <textarea class="field-textarea" placeholder="Descreva brevemente seu perfil..."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:24px" class="grid-3">
+      <div class="comp-card">
+        <div class="comp-label">Checkboxes</div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <label class="checkbox-item checked" style="cursor:pointer">
+            <div class="checkbox-box">✓</div>
+            <span class="checkbox-label">Opção selecionada</span>
+          </label>
+          <label class="checkbox-item indeterminate" style="cursor:pointer">
+            <div class="checkbox-box">—</div>
+            <span class="checkbox-label">Indeterminado</span>
+          </label>
+          <label class="checkbox-item" style="cursor:pointer">
+            <div class="checkbox-box"></div>
+            <span class="checkbox-label">Não selecionado</span>
+          </label>
+          <label class="checkbox-item disabled" style="cursor:not-allowed">
+            <div class="checkbox-box"></div>
+            <span class="checkbox-label">Desabilitado</span>
+          </label>
+        </div>
+      </div>
+      <div class="comp-card">
+        <div class="comp-label">Radio Buttons</div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <label class="radio-item checked" style="cursor:pointer">
+            <div class="radio-circle"></div>
+            <span class="radio-label">Tempo integral</span>
+          </label>
+          <label class="radio-item" style="cursor:pointer">
+            <div class="radio-circle"></div>
+            <span class="radio-label">Meio período</span>
+          </label>
+          <label class="radio-item" style="cursor:pointer">
+            <div class="radio-circle"></div>
+            <span class="radio-label">Estágio</span>
+          </label>
+          <label class="radio-item" style="cursor:pointer;opacity:0.4">
+            <div class="radio-circle"></div>
+            <span class="radio-label">Desabilitado</span>
+          </label>
+        </div>
+      </div>
+      <div class="comp-card">
+        <div class="comp-label">Toggles</div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="toggle-item">
+            <div class="toggle-track on"><div class="toggle-thumb"></div></div>
+            <span class="toggle-label">Notificações ativas</span>
+          </div>
+          <div class="toggle-item">
+            <div class="toggle-track"><div class="toggle-thumb"></div></div>
+            <span class="toggle-label">Modo escuro</span>
+          </div>
+          <div class="toggle-item" style="opacity:0.4">
+            <div class="toggle-track on"><div class="toggle-thumb"></div></div>
+            <span class="toggle-label">Desabilitado</span>
+          </div>
+          <div class="toggle-item" style="opacity:0.4">
+            <div class="toggle-track"><div class="toggle-thumb"></div></div>
+            <span class="toggle-label">Desabilitado</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slider -->
+    <div style="margin-top:24px" class="comp-card-wide">
+      <div class="comp-label">Sliders</div>
+      <div class="grid-2" style="gap:32px;padding-top:8px">
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--gray-60);margin-bottom:8px"><span>Nível de experiência</span><span style="font-weight:600;color:var(--green-100)">60%</span></div>
+          <div class="slider-wrapper"><input type="range" min="0" max="100" value="60"></div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--gray-40);margin-top:4px"><span>Iniciante</span><span>Especialista</span></div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--gray-60);margin-bottom:8px"><span>Faixa salarial</span><span style="font-weight:600;color:var(--green-100)">R$ 5.000</span></div>
+          <div class="slider-wrapper"><input type="range" min="0" max="100" value="35"></div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--gray-40);margin-top:4px"><span>R$ 1.000</span><span>R$ 20.000</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARDS -->
+  <div class="comp-section" id="data">
+    <div class="comp-section-title">Cards <span class="pill">Cards</span></div>
+
+    <div class="grid-3" style="margin-bottom:24px">
+      <div class="ds-card">
+        <div class="ds-card-img">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#3EAE64" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <div class="ds-card-body">
+          <div class="ds-card-title">Vagas Disponíveis</div>
+          <div class="ds-card-desc">Encontre oportunidades alinhadas ao seu perfil profissional e objetivos de carreira.</div>
+          <div class="ds-card-footer">
+            <span class="tag tag-green">Novo</span>
+            <button class="btn btn-ghost btn-sm" style="padding:6px 12px">Ver mais →</button>
+          </div>
+        </div>
+      </div>
+      <div class="ds-card">
+        <div class="ds-card-img" style="background:var(--orange-10)">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#FE930D" stroke-width="1.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <div class="ds-card-body">
+          <div class="ds-card-title">Cursos em Destaque</div>
+          <div class="ds-card-desc">Capacitações certificadas para acelerar seu crescimento e qualificação profissional.</div>
+          <div class="ds-card-footer">
+            <span class="tag tag-orange">Popular</span>
+            <button class="btn btn-ghost btn-sm" style="padding:6px 12px;color:var(--orange-100)">Ver mais →</button>
+          </div>
+        </div>
+      </div>
+      <div class="ds-card">
+        <div class="ds-card-img" style="background:var(--dark-green-10)">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#024632" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="ds-card-body">
+          <div class="ds-card-title">Mentores</div>
+          <div class="ds-card-desc">Conecte-se com profissionais experientes para orientação personalizada de carreira.</div>
+          <div class="ds-card-footer">
+            <span class="tag tag-gray">Em breve</span>
+            <button class="btn btn-ghost btn-sm" style="padding:6px 12px;color:var(--gray-60)">Saiba mais →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-4">
+      <div class="ds-card-stat">
+        <div class="ds-card-stat-label">Total de Vagas</div>
+        <div class="ds-card-stat-value">2.847</div>
+        <div class="ds-card-stat-sub">↑ +12% este mês</div>
+      </div>
+      <div class="ds-card-stat">
+        <div class="ds-card-stat-label">Cursos Ativos</div>
+        <div class="ds-card-stat-value">134</div>
+        <div class="ds-card-stat-sub" style="color:var(--orange-100)">↑ +8 novos</div>
+      </div>
+      <div class="ds-card-stat">
+        <div class="ds-card-stat-label">Usuários</div>
+        <div class="ds-card-stat-value">48.2K</div>
+        <div class="ds-card-stat-sub">↑ +5.3% semana</div>
+      </div>
+      <div class="ds-card-stat">
+        <div class="ds-card-stat-label">Taxa Empregabilidade</div>
+        <div class="ds-card-stat-value">73%</div>
+        <div class="ds-card-stat-sub" style="color:var(--error-100)">↓ -2% mês passado</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION COMPONENTS -->
+  <div class="comp-section">
+    <div class="comp-section-title">Navegação <span class="pill">Navigation</span></div>
+    <div class="grid-2">
+      <div class="comp-card">
+        <div class="comp-label">Breadcrumb</div>
+        <nav class="breadcrumb">
+          <span class="breadcrumb-item">Home</span>
+          <span class="breadcrumb-sep">›</span>
+          <span class="breadcrumb-item">Vagas</span>
+          <span class="breadcrumb-sep">›</span>
+          <span class="breadcrumb-item">Tecnologia</span>
+          <span class="breadcrumb-sep">›</span>
+          <span class="breadcrumb-item active">Designer UX</span>
+        </nav>
+        <div style="margin-top:20px">
+          <div class="comp-label">Breadcrumb com ícones</div>
+          <nav class="breadcrumb">
+            <span class="breadcrumb-item">🏠 Home</span>
+            <span class="breadcrumb-sep">›</span>
+            <span class="breadcrumb-item">📁 Cursos</span>
+            <span class="breadcrumb-sep">›</span>
+            <span class="breadcrumb-item active">📘 Módulo 1</span>
+          </nav>
+        </div>
+      </div>
+      <div class="comp-card">
+        <div class="comp-label">Menu / Dropdown</div>
+        <div class="menu-box" style="width:220px">
+          <div class="menu-item active"><span class="menu-icon">🏠</span>Início</div>
+          <div class="menu-item"><span class="menu-icon">🔍</span>Buscar Vagas</div>
+          <div class="menu-item"><span class="menu-icon">📚</span>Meus Cursos</div>
+          <div class="menu-item"><span class="menu-icon">👤</span>Perfil</div>
+          <div class="menu-divider"></div>
+          <div class="menu-item"><span class="menu-icon">⚙</span>Configurações</div>
+          <div class="menu-item danger"><span class="menu-icon">↩</span>Sair</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROGRESS & LISTS -->
+  <div class="comp-section">
+    <div class="comp-section-title">Progresso & Listas <span class="pill">Data</span></div>
+    <div class="grid-2">
+      <div class="comp-card">
+        <div class="comp-label">Barras de Progresso</div>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--gray-60);margin-bottom:6px"><span>Perfil completo</span><span style="font-weight:600;color:var(--green-100)">75%</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:75%"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--gray-60);margin-bottom:6px"><span>Módulo concluído</span><span style="font-weight:600;color:var(--orange-100)">45%</span></div>
+            <div class="progress-bar"><div class="progress-fill progress-fill-orange" style="width:45%"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--gray-60);margin-bottom:6px"><span>Prazo vencendo</span><span style="font-weight:600;color:var(--error-100)">90%</span></div>
+            <div class="progress-bar"><div class="progress-fill progress-fill-error" style="width:90%"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--gray-60);margin-bottom:6px"><span>Início</span><span style="font-weight:600;color:var(--gray-60)">10%</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:10%;background:var(--gray-40)"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="comp-card">
+        <div class="comp-label">Lista de Itens</div>
+        <div>
+          <div class="list-item">
+            <div class="list-item-lead">💼</div>
+            <div class="list-item-content">
+              <div class="list-item-title">Designer UX/UI</div>
+              <div class="list-item-subtitle">Refuturiza · São Paulo, SP</div>
+            </div>
+            <span class="tag tag-green">Novo</span>
+          </div>
+          <div class="list-item">
+            <div class="list-item-lead">💻</div>
+            <div class="list-item-content">
+              <div class="list-item-title">Desenvolvedor Frontend</div>
+              <div class="list-item-subtitle">Tech Corp · Remoto</div>
+            </div>
+            <span class="tag tag-orange">Urgente</span>
+          </div>
+          <div class="list-item">
+            <div class="list-item-lead">📊</div>
+            <div class="list-item-content">
+              <div class="list-item-title">Data Analyst</div>
+              <div class="list-item-subtitle">Analytics Co · Híbrido</div>
+            </div>
+            <span class="tag tag-gray">3 dias</span>
+          </div>
+          <div class="list-item" style="border-bottom:none">
+            <div class="list-item-lead">🎯</div>
+            <div class="list-item-content">
+              <div class="list-item-title">Product Manager</div>
+              <div class="list-item-subtitle">StartupXYZ · São Paulo</div>
+            </div>
+            <span class="tag tag-error">Urgente</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIVIDERS -->
+  <div class="comp-section">
+    <div class="comp-section-title">Divisores <span class="pill">Dividers</span></div>
+    <div class="comp-card-wide">
+      <div class="comp-label">Tipos</div>
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <div>
+          <div style="font-size:12px;color:var(--gray-40);margin-bottom:8px">Thin (1px)</div>
+          <div class="divider" style="margin:0"></div>
+        </div>
+        <div>
+          <div style="font-size:12px;color:var(--gray-40);margin-bottom:8px">Thick (3px)</div>
+          <div class="divider-thick" style="margin:0"></div>
+        </div>
+        <div>
+          <div style="font-size:12px;color:var(--gray-40);margin-bottom:8px">Com texto</div>
+          <div class="divider-text">ou</div>
+        </div>
+        <div>
+          <div style="font-size:12px;color:var(--gray-40);margin-bottom:8px">Com label</div>
+          <div class="divider-text">Informações pessoais</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL -->
+  <div class="comp-section">
+    <div class="comp-section-title">Modal <span class="pill">Overlay</span></div>
+    <div class="modal-backdrop">
+      <div class="modal-box">
+        <div class="modal-title">Confirmar exclusão</div>
+        <div class="modal-desc">Tem certeza que deseja excluir este item? Esta ação não pode ser desfeita e todos os dados relacionados serão removidos permanentemente.</div>
+        <div class="modal-actions">
+          <button class="btn btn-ghost btn-sm">Cancelar</button>
+          <button class="btn btn-danger btn-sm">Excluir</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ICONS -->
+  <div class="comp-section">
+    <div class="comp-section-title">Ícones <span class="pill">Icons</span></div>
+    <div class="comp-card-wide">
+      <div class="comp-label">Ícones de Interface (SVG — passe o mouse)</div>
+      <div class="icon-grid">
+        <div class="icon-item" title="Home">🏠</div>
+        <div class="icon-item" title="Search">🔍</div>
+        <div class="icon-item" title="User">👤</div>
+        <div class="icon-item" title="Settings">⚙️</div>
+        <div class="icon-item" title="Bell">🔔</div>
+        <div class="icon-item" title="Heart">❤️</div>
+        <div class="icon-item" title="Star">⭐</div>
+        <div class="icon-item" title="Download">📥</div>
+        <div class="icon-item" title="Upload">📤</div>
+        <div class="icon-item" title="Edit">✏️</div>
+        <div class="icon-item" title="Delete">🗑️</div>
+        <div class="icon-item" title="Link">🔗</div>
+        <div class="icon-item" title="Calendar">📅</div>
+        <div class="icon-item" title="Mail">✉️</div>
+        <div class="icon-item" title="Globe">🌐</div>
+        <div class="icon-item" title="Flash">⚡</div>
+        <div class="icon-item" title="Chart">📊</div>
+        <div class="icon-item" title="Lock">🔒</div>
+        <div class="icon-item" title="Close">✕</div>
+        <div class="icon-item" title="Check">✓</div>
+      </div>
+      <div style="margin-top:20px">
+        <div class="comp-label">Tamanhos de Ícone</div>
+        <div class="comp-row items-center gap-3">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--green-100)" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <span style="font-size:10px;color:var(--gray-60)">16px</span>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--green-100)" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <span style="font-size:10px;color:var(--gray-60)">20px</span>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--green-100)" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <span style="font-size:10px;color:var(--gray-60)">24px</span>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--green-100)" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <span style="font-size:10px;color:var(--gray-60)">32px</span>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--green-100)" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <span style="font-size:10px;color:var(--gray-60)">40px</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div>
+    <div class="footer-brand">Refuturiza</div>
+    <div class="footer-version">Design System v2.0 · Abril 2026</div>
+  </div>
+  <div class="footer-right">
+    <div style="color:rgba(255,255,255,0.7)">Poppins · Inter · Roboto</div>
+    <div style="color:rgba(255,255,255,0.4);margin-top:4px">28 páginas · 928 componentes</div>
+  </div>
+</footer>
+
+</main>
+
+<script>
+  // Active nav link on scroll
+  const sections = document.querySelectorAll('section[id], div[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === '#' + entry.target.id) {
+            link.classList.add('active');
+          }
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+  sections.forEach(s => observer.observe(s));
+
+  // Interactive toggles
+  document.querySelectorAll('.toggle-track').forEach(track => {
+    track.addEventListener('click', () => {
+      if (!track.closest('.toggle-item')?.style.opacity) {
+        track.classList.toggle('on');
+      }
+    });
+  });
+
+  // Interactive checkboxes
+  document.querySelectorAll('.checkbox-item:not(.disabled)').forEach(item => {
+    item.addEventListener('click', () => item.classList.toggle('checked'));
+  });
+
+  // Interactive radio buttons
+  document.querySelectorAll('.radio-item').forEach(item => {
+    item.addEventListener('click', () => {
+      document.querySelectorAll('.radio-item').forEach(r => r.classList.remove('checked'));
+      item.classList.add('checked');
+    });
+  });
+
+  // Slider value update
+  document.querySelectorAll('input[type=range]').forEach(slider => {
+    const valueEl = slider.closest('div').previousElementSibling?.querySelector('span:last-child');
+    slider.addEventListener('input', () => {
+      if (valueEl) valueEl.textContent = slider.value + '%';
+    });
+  });
+
+  // Toast close
+  document.querySelectorAll('.toast-close').forEach(btn => {
+    btn.addEventListener('click', () => btn.closest('.toast').style.display = 'none');
+  });
+
+  // Color chip click → copy hex
+  document.querySelectorAll('.color-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      const hex = chip.nextElementSibling?.nextElementSibling?.textContent;
+      if (hex) navigator.clipboard?.writeText(hex);
+    });
+    chip.title = 'Clique para copiar';
+  });
+</script>
+
+</body>
+</html>
